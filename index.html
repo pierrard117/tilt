@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tilt, ton cerveau en LED</title>
+<meta name="claude:search" content="Cerveau 3D interactif en français. On le fait tourner, on touche une des cinq zones et on la teste avec un petit défi : réflexes, vue, ouïe, langage, décision. Cerveau noir brillant avec des LED rouges dans les plis. Aussi : atlas du cerveau, tests cognitifs, mini-jeux.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fais tourner un cerveau en 3D, touche une zone et mets-la à l’épreuve.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Tilt : entre dans ton cerveau">
+<meta property="og:description" content="Cinq zones à allumer, cinq défis de quelques secondes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pierrard117.github.io/tilt/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+<section class="accueil" id="cerveau">
+  <svg class="logo" viewBox="0 0 132 70" role="img" aria-label="Tilt"><path d="M0 0h34v12H23v58H11V12H0zM62 0h12v58h20v12H62zM98 0h34v12h-11v58h-12V12H98z" fill="#fff"/><path class="led" d="M46 0h12L48 70H36z" fill="#ff2a14"/></svg>
+  <div id="intro"><h1>Entre dans ton cerveau</h1><p id="aide">Fais-le tourner, puis touche une zone.</p><noscript><p>Cette vue bloque la 3D. Ouvre le site dans Safari pour la voir.</p></noscript></div>
+  <p id="charge" role="status">Chargement du cerveau</p>
+  <div id="fiche" role="region" aria-labelledby="f-nom" hidden>
+    <button type="button" id="f-fermer" aria-label="Fermer">✕</button>
+    <h2 id="f-nom" tabindex="-1"></h2><p id="f-texte"></p><p id="f-score"></p>
+    <button type="button" class="bouton" id="f-defi"></button>
+  </div>
+  <nav id="zones" aria-label="Zones du cerveau"></nav>
+</section>
+
+<section class="recit" id="r1"><div>
+  <h2 class="allume">86 milliards de neurones</h2>
+  <p>C’est ce que des chercheurs ont compté en 2009, à 8 milliards près. Dans ce cerveau, la lumière suit les sillons, les creux entre les plis.</p>
+</div></section>
+<section class="recit" id="r2"><div>
+  <h2 class="allume">Ta main droite obéit à la moitié gauche</h2>
+  <p>Les commandes se croisent dans le bas du cerveau, juste avant la moelle épinière. La moitié droite s’occupe donc de ta main gauche.</p>
+</div></section>
+
+<section class="releve" id="releve">
+  <h2 class="allume">Ton relevé</h2>
+  <ul id="scores"></ul>
+  <div id="surprise"></div>
+  <div class="actions"><button type="button" class="bouton" id="partager">Partager mes scores</button><button type="button" class="lien" id="effacer">Tout effacer</button></div>
+  <p id="etat" role="status"></p>
+</section>
+</main>
+<footer>
+  <p>Des jeux pour découvrir, pas un examen médical. Une zone ne travaille jamais seule : chaque défi en fait bosser plusieurs.</p>
+  <p>Cerveau moyen issu d’IRM : fsaverage (<a href="https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferSoftwareLicense">FreeSurfer</a>). Zones : atlas <a href="https://doi.org/10.1016/j.neuroimage.2006.01.021">Desikan-Killiany</a>, via <a href="https://github.com/MICA-MNI/ENIGMA">ENIGMA</a>. Cervelet et tronc modelés dans Blender. Neurones : <a href="https://pubmed.ncbi.nlm.nih.gov/19226510/">Azevedo et al., 2009</a>.</p>
+  <p>Aucun compte, aucun traçage. Tes scores restent sur ton appareil.</p>
+</footer>
+<dialog id="defi" aria-labelledby="d-nom"><header><h2 id="d-nom"></h2><button type="button" id="d-fermer" aria-label="Quitter le défi">✕</button></header><div id="d-corps"></div></dialog>
+<script src="lib/three-gsap.js"></script>
+<script src="defis.js"></script>
+<script src="tilt.js"></script>
+</body>
+</html>
