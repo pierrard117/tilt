@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dix-huit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le télescope James Webb en 3D : regarde-le se construire, touche ses miroirs d’or et plonge dans une galaxie.">
+<meta name="theme-color" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dix-huit">
+<meta property="og:title" content="Dix-huit, le télescope Webb en 3D">
+<meta property="og:description" content="18 miroirs d’or. Touche-les, tu arrives dans une galaxie.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pierrard117.github.io/tilt/dix-huit/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="preload" href="polices/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="secours" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="champ" aria-hidden="true" hidden></canvas>
+<header>
+  <div class="marque"><svg id="logo" viewBox="8 8 48 48" aria-hidden="true"><path fill="currentColor" d="M53.58 32.00L51.10 36.29L46.15 36.29L43.68 32.00L46.15 27.71L51.10 27.71ZM45.26 17.60L42.79 21.89L37.84 21.89L35.36 17.60L37.84 13.31L42.79 13.31ZM53.58 41.60L51.10 45.89L46.15 45.89L43.68 41.60L46.15 37.31L51.10 37.31ZM45.26 27.20L42.79 31.49L37.84 31.49L35.36 27.20L37.84 22.91L42.79 22.91ZM36.95 12.80L34.48 17.09L29.53 17.09L27.05 12.80L29.52 8.51L34.48 8.51ZM45.26 36.80L42.79 41.09L37.84 41.09L35.36 36.80L37.84 32.51L42.79 32.51ZM36.95 22.40L34.48 26.69L29.53 26.69L27.05 22.40L29.52 18.11L34.48 18.11ZM45.26 46.40L42.79 50.69L37.84 50.69L35.36 46.40L37.84 42.11L42.79 42.11ZM28.64 17.60L26.16 21.89L21.21 21.89L18.74 17.60L21.21 13.31L26.16 13.31ZM36.95 41.60L34.48 45.89L29.53 45.89L27.05 41.60L29.52 37.31L34.48 37.31ZM28.64 27.20L26.16 31.49L21.21 31.49L18.74 27.20L21.21 22.91L26.16 22.91ZM36.95 51.20L34.48 55.49L29.53 55.49L27.05 51.20L29.52 46.91L34.48 46.91ZM28.64 36.80L26.16 41.09L21.21 41.09L18.74 36.80L21.21 32.51L26.16 32.51ZM20.32 22.40L17.85 26.69L12.90 26.69L10.42 22.40L12.90 18.11L17.85 18.11ZM28.64 46.40L26.16 50.69L21.21 50.69L18.74 46.40L21.21 42.11L26.16 42.11ZM20.32 32.00L17.85 36.29L12.90 36.29L10.42 32.00L12.90 27.71L17.85 27.71ZM20.32 41.60L17.85 45.89L12.90 45.89L10.42 41.60L12.90 37.31L17.85 37.31Z"/><path class="un" d="M53.58 22.40L51.10 26.69L46.15 26.69L43.68 22.40L46.15 18.11L51.10 18.11Z"/></svg><h1>Dix-huit</h1></div>
+  <button type="button" id="son" aria-pressed="false">Activer le son</button>
+</header>
+<main>
+  <section id="p-telescope" class="panneau" aria-label="Télescope">
+    <h2 id="t-titre"></h2>
+    <p id="t-texte"></p>
+    <label class="curseur" for="montage"><span>Montage</span><input type="range" id="montage" min="0" max="1000" value="1000"></label>
+    <div class="ligne"><button type="button" class="bouton" id="plonger">Entrer dans le miroir</button><button type="button" class="bouton second" id="rejouer">Revoir</button></div>
+    <div class="ligne petits"><button type="button" class="lien" id="v-soleil">Voir le Soleil</button><button type="button" class="lien" id="v-terre">Voir la Terre</button></div>
+  </section>
+  <section id="p-lieu" class="panneau" aria-label="Destination" hidden>
+    <h2 id="l-titre" tabindex="-1"></h2><p id="l-texte"></p>
+    <div class="ligne"><button type="button" class="bouton" id="l-retour">Revenir au télescope</button></div>
+  </section>
+  <section id="p-aligner" class="panneau" aria-label="Aligner" hidden>
+    <p class="compte"><span id="j-n"></span><span id="j-temps"></span></p>
+    <h2 id="j-titre"></h2><p id="j-texte" role="status"></p>
+    <div class="ligne"><button type="button" class="bouton" id="j-go"></button><button type="button" class="bouton second" id="j-aide" hidden>En régler un (+3 s)</button><button type="button" class="bouton second" id="j-part" hidden>Partager</button></div>
+  </section>
+  <section id="p-lumiere" class="panneau" aria-label="Ton étoile" hidden>
+    <form id="l-form"><h2>Quelle étoile a ton âge ?</h2><p>La lumière voyage pendant des années avant d’arriver ici. Une étoile du ciel brille avec de la lumière partie quand tu es né·e.</p>
+      <div class="ligne"><label for="date">Ta date de naissance<input type="date" id="date" min="1920-01-01" required></label><button class="bouton">Trouver</button></div><p id="l-err" role="alert"></p></form>
+    <div id="l-res" hidden><p class="compte" id="e-dist"></p><h2 id="e-nom" tabindex="-1"></h2><p id="e-texte"></p><div class="ligne"><button type="button" class="bouton" id="e-part">Partager</button><button type="button" class="bouton second" id="e-retour">Autre date</button></div><p id="e-etat" role="status"></p></div>
+  </section>
+  <section id="p-ou" class="panneau" aria-label="Où est-il" hidden>
+    <h2 id="o-titre"></h2><p id="o-texte"></p>
+    <svg id="o-arc" viewBox="0 0 320 84" role="img" aria-label="Hauteur de Webb dans le ciel"><path d="M10 76H310" class="sol"/><path d="M30 76A130 64 0 0 1 290 76" class="arc"/><g id="o-point"><path d="M0-7L6.1-3.5V3.5L0 7L-6.1 3.5V-3.5Z"/></g></svg>
+    <p id="o-vol"></p>
+    <div class="ligne"><button type="button" class="bouton second" id="o-geo">Utiliser ma position</button></div>
+  </section>
+</main>
+<nav id="onglets" aria-label="Modes">
+  <button type="button" data-mode="telescope" aria-current="page">Télescope</button><button type="button" data-mode="aligner">Aligner</button><button type="button" data-mode="lumiere">Ton étoile</button><button type="button" data-mode="ou">Où est-il ?</button>
+</nav>
+<p id="charge" role="status">Chargement du télescope</p>
+<noscript><p id="charge">Active JavaScript pour lancer le télescope.</p></noscript>
+<script src="lib/three-gsap.js"></script><script src="temps.js"></script><script src="etoiles.js"></script><script src="webb.js"></script><script src="appli.js"></script>
+</body>
+</html>

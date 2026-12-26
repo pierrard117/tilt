@@ -1,0 +1,10 @@
+import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,ShaderMaterial,TubeGeometry,TorusGeometry,BoxGeometry,CatmullRomCurve3,Vector2,Vector3,Color,Raycaster,PMREMGenerator,WebGLRenderTarget,HalfFloatType,WebGLCubeRenderTarget,CubeCamera,Points,LineSegments,AdditiveBlending,DoubleSide,BackSide,Quaternion,InstancedMesh,MeshPhysicalMaterial,PCFSoftShadowMap,PCFShadowMap,SphereGeometry,PlaneGeometry,RingGeometry,TextureLoader,CanvasTexture,SRGBColorSpace,NoColorSpace,Object3D,Matrix4,Euler,NeutralToneMapping,DirectionalLight,BufferGeometry,BufferAttribute,PointsMaterial} from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import gsap from 'gsap';import {SplitText} from 'gsap/SplitText';
+window.THREE={WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,ShaderMaterial,TubeGeometry,TorusGeometry,BoxGeometry,CatmullRomCurve3,Vector2,Vector3,Color,Raycaster,PMREMGenerator,WebGLRenderTarget,HalfFloatType,WebGLCubeRenderTarget,CubeCamera,Points,LineSegments,AdditiveBlending,DoubleSide,BackSide,Quaternion,InstancedMesh,MeshPhysicalMaterial,PCFSoftShadowMap,PCFShadowMap,SphereGeometry,PlaneGeometry,RingGeometry,TextureLoader,CanvasTexture,SRGBColorSpace,NoColorSpace,Object3D,Matrix4,Euler,NeutralToneMapping,DirectionalLight,BufferGeometry,BufferAttribute,PointsMaterial,GLTFLoader,MeshoptDecoder,EffectComposer,RenderPass,UnrealBloomPass,OutputPass};
+gsap.registerPlugin(SplitText);Object.assign(window,{gsap,SplitText});
