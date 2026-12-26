@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tourbillon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Une montre en 3D qui donne la vraie heure, remonte jusqu’à ta naissance et se démonte pièce par pièce.">
+<meta name="theme-color" content="#0b0d11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tourbillon">
+<meta property="og:title" content="Tourbillon, la machine à voyager dans le temps">
+<meta property="og:description" content="Choisis un jour. La montre t’y emmène.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pierrard117.github.io/tilt/tourbillon/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="preload" href="polices/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>{let l=null;try{l=JSON.parse(localStorage.getItem('tb-lumiere'))}catch{}const h=new Date().getHours();document.documentElement.dataset.lumiere=l||(h>=7&&h<19?'jour':'nuit')}</script>
+</head>
+<body>
+<div id="secours" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <div class="marque"><svg id="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M58.4 26.5A27 27 0 1 0 58.4 37.5" fill="none" stroke="currentColor" stroke-width="5"/><g id="logo-cage"><path d="M32 32V50M14.5 24.5H49.5M32 24.5V34" fill="none" stroke="currentColor" stroke-width="6"/></g><circle cx="58.5" cy="32" r="4" class="point"/></svg><h1>Tourbillon</h1></div>
+  <button type="button" id="lumiere"></button>
+</header>
+
+<main>
+  <section id="p-maintenant" class="panneau" aria-label="Maintenant">
+    <p class="heure"><time id="h"></time><span id="s" aria-hidden="true"></span></p>
+    <p id="jour" class="fort"></p>
+    <p id="ciel"></p>
+    <div class="ligne"><button type="button" id="ecouter" class="bouton second" aria-pressed="false">Écouter le tic-tac</button><button type="button" id="installer" class="bouton second">Installer</button></div>
+  </section>
+
+  <section id="p-voyage" class="panneau" aria-label="Voyage" hidden>
+    <form id="depart">
+      <h2>Où veux-tu aller ?</h2>
+      <div class="ligne"><label for="date">Jour<input type="date" id="date" min="1600-01-01" max="2999-12-31" required></label><button class="bouton" id="partir">Partir</button></div>
+      <label class="coche"><input type="checkbox" id="naissance"><span>C’est le jour de ma naissance</span></label>
+      <div class="puces" id="escales"></div>
+      <p id="v-erreur" role="alert"></p>
+    </form>
+    <div id="arrivee" hidden>
+      <h2 id="a-titre" tabindex="-1"></h2>
+      <ul id="a-faits"></ul>
+      <div class="ligne"><button type="button" class="bouton" id="a-partager">Partager</button><button type="button" class="bouton second" id="a-retour">Revenir à maintenant</button></div>
+      <p id="a-etat" role="status"></p>
+    </div>
+    <p id="compteur" aria-hidden="true" hidden></p>
+  </section>
+
+  <section id="p-minuteur" class="panneau" aria-label="Minuteur" hidden>
+    <p class="heure"><span id="m-reste" role="timer"></span></p>
+    <p id="m-aide">Tourne autour du cadran avec ton doigt pour régler.</p>
+    <div class="puces" id="m-choix"></div>
+    <div class="ligne"><button type="button" class="bouton" id="m-go">Démarrer</button><button type="button" class="bouton second" id="m-zero">Remettre</button></div>
+  </section>
+
+  <section id="p-atelier" class="panneau" aria-label="Atelier" hidden>
+    <div id="visite">
+      <h2 id="t-nom"></h2>
+      <p id="t-texte"></p>
+      <label class="curseur" for="ouvrir"><span>Fermée</span><input type="range" id="ouvrir" min="0" max="100" value="100" aria-label="Ouvrir la montre"><span>Ouverte</span></label>
+      <div class="puces defile" id="t-pieces"></div>
+      <button type="button" class="bouton" id="j-go">La remonter contre la montre</button>
+    </div>
+    <div id="jeu" hidden>
+      <p class="fort"><span id="j-etape"></span><span id="j-temps"></span></p>
+      <h2 id="j-indice" aria-live="polite"></h2>
+      <div class="puces" id="j-pieces"></div>
+      <p id="j-etat" role="status"></p>
+      <button type="button" class="bouton second" id="j-stop">Arrêter</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="aide" aria-labelledby="aide-titre">
+  <h2 id="aide-titre">Garde la montre sur ton téléphone</h2>
+  <ol><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager.</li><li>Choisis « Sur l’écran d’accueil ».</li></ol>
+  <p>Elle s’ouvrira en plein écran, même sans réseau. Sur Android, passe par le menu de Chrome.</p>
+  <form method="dialog"><button class="bouton">Compris</button></form>
+</dialog>
+
+<nav id="onglets" aria-label="Modes">
+  <button type="button" data-mode="maintenant" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Maintenant</button>
+  <button type="button" data-mode="voyage"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/><circle cx="12" cy="12" r="1.6"/></svg>Voyage</button>
+  <button type="button" data-mode="minuteur"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M9.5 3h5M12 13.5l3-3"/></svg>Minuteur</button>
+  <button type="button" data-mode="atelier"><svg viewBox="0 0 24 24"><path d="M4 17.5l8 3.5 8-3.5M4 12.5l8 3.5 8-3.5M12 3l8 4-8 4-8-4z"/></svg>Atelier</button>
+</nav>
+<p id="charge" role="status">Chargement de la montre</p>
+<noscript><p id="charge">Active JavaScript pour lancer la montre.</p></noscript>
+<script src="lib/three-gsap.js"></script>
+<script src="temps.js"></script>
+<script src="montre.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>
